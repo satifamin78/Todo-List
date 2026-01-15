@@ -1,0 +1,51 @@
+<div class="container">
+  <h1>Todo List</h1>
+
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+
+  <div class="todo-form">
+    <input
+      type="text"
+      class="todo-input"
+      [(ngModel)]="newTodoTitle"
+      placeholder="Enter a new todo..."
+      (keyup.enter)="addTodo()"
+      [disabled]="saving"
+      maxlength="200"
+    />
+    <button
+      class="btn btn-primary"
+      (click)="addTodo()"
+      [disabled]="saving || !newTodoTitle.trim()"
+    >
+      Add
+    </button>
+  </div>
+
+  <div *ngIf="loadingList && todos.length === 0" class="loading">
+    Loading...
+  </div>
+
+  <ul *ngIf="!loadingList || todos.length > 0" class="todo-list">
+    <li *ngFor="let todo of todos" class="todo-item">
+      <div class="todo-content">
+        <div class="todo-title">{{ todo.title }}</div>
+        <div class="todo-date">Created: {{ formatDate(todo.createdAt) }}</div>
+      </div>
+      <button
+        class="btn btn-danger"
+        (click)="deleteTodo(todo.id)"
+        [disabled]="saving"
+      >
+        Delete
+      </button>
+    </li>
+  </ul>
+
+  <div *ngIf="!loadingList && todos.length === 0" class="empty-state">
+    No todos yet. Add one above!
+  </div>
+</div>
+
